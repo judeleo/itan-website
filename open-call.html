@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Call for Artists — ITAN</title>
+<meta name="description" content="Submit your work to ITAN, an art centre for creative art in Ibadan. Deadline 10 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --text:#111; --sub:#6b6b6b; --field:#f4f4f2; --field-hover:#ececea; --error:#d92d20;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .col{width:min(680px,90vw);margin-inline:auto}
+
+  nav{padding:28px 0}
+  nav .bar{width:min(1100px,92vw);margin-inline:auto;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:600;font-size:1.15rem;letter-spacing:.3em;text-decoration:none}
+  .back{font-size:.8rem;text-decoration:none;color:var(--sub)}
+  .back:hover{color:var(--text)}
+
+  .label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+
+  /* intro */
+  .intro{text-align:center;padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3rem)}
+  .illo{width:min(300px,70%);margin:0 auto 2.2rem}
+  .illo img{display:block;width:100%;height:auto}
+  .intro h1{font-weight:500;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.02em;margin:1rem 0 1.2rem}
+  .intro p{color:#444;max-width:54ch;margin:0 auto}
+  .intro .deadline{margin-top:1.6rem;font-size:.9rem}
+  .deadline b{font-weight:600}
+
+  /* form */
+  form{padding:clamp(1rem,4vw,2rem) 0 clamp(4rem,9vw,6rem)}
+  .q{margin-bottom:30px}
+  .q > label,.q > .qlabel{display:block;font-weight:500;font-size:.92rem;margin-bottom:10px}
+  .req{color:var(--error);margin-left:2px}
+  .row{display:grid;gap:12px 16px}
+  .row.two{grid-template-columns:1fr 1fr}
+  .row.three{grid-template-columns:1fr 1fr 1fr}
+  .sub{display:block;font-size:.74rem;color:var(--sub);margin-top:6px}
+  .stack > * + *{margin-top:14px}
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
+    font:inherit;font-size:.95rem;color:var(--text);background:var(--field);width:100%;
+    border:0;border-radius:6px;height:46px;padding:0 14px;transition:background .15s,box-shadow .15s}
+  textarea{height:auto;min-height:140px;padding:12px 14px;resize:vertical}
+  select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:38px;
+    background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+  select:invalid{color:#999}
+  ::placeholder{color:#999}
+  input:hover,select:hover,textarea:hover{background-color:var(--field-hover)}
+  input:focus,select:focus,textarea:focus{outline:none;background-color:#fff;box-shadow:inset 0 0 0 1.5px var(--text)}
+  input:user-invalid,select:user-invalid,textarea:user-invalid{box-shadow:inset 0 0 0 1.5px var(--error)}
+
+  .checks{display:grid;gap:12px}
+  .check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .q > label.check{display:flex;font-weight:400;margin-bottom:0;font-size:.9rem;color:#333}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--text);flex-shrink:0;cursor:pointer}
+
+  .upload{position:relative;background:var(--field);border-radius:6px;padding:34px 20px;text-align:center;transition:background .15s,box-shadow .15s}
+  .upload:hover,.upload.over{background:var(--field-hover)}
+  .upload:focus-within{box-shadow:inset 0 0 0 1.5px var(--text)}
+  .upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .upload svg{display:block;margin:0 auto 10px}
+  .upload b{display:block;font-weight:500}
+  .upload span{display:block;color:var(--sub);font-size:.82rem}
+  .file-error{color:var(--error);font-size:.8rem;margin-top:6px}
+  .file-list{list-style:none;margin-top:10px;display:grid;gap:8px}
+  .file-list li{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:6px;padding:8px;font-size:.8rem}
+  .file-list img{width:44px;height:44px;object-fit:cover;border-radius:4px;background:#ddd}
+  .file-list small{color:var(--sub);margin-left:auto}
+
+  .sig{position:relative;background:var(--field);border-radius:6px;height:170px;touch-action:none}
+  .sig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+  .sig .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#aaa;pointer-events:none;font-size:.9rem}
+  .sig.signed .placeholder{display:none}
+  .sig.error{box-shadow:inset 0 0 0 1.5px var(--error)}
+  .sig-foot{display:flex;justify-content:flex-end;margin-top:6px}
+  .sig-clear{font:inherit;font-size:.75rem;background:none;color:var(--sub);border:0;cursor:pointer;text-decoration:underline}
+  .sig-clear:hover{color:var(--text)}
+
+  .notice{padding:12px 14px;margin-bottom:24px;background:#fdecea;color:#8a1c12;font-size:.85rem;border-radius:6px}
+  .notice[hidden]{display:none}
+
+  .submit{display:block;width:100%;font:inherit;font-size:.95rem;font-weight:500;letter-spacing:.08em;color:#fff;background:var(--text);border:0;border-radius:6px;padding:18px;cursor:pointer;transition:background .15s}
+  .submit:hover{background:#333}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .after{text-align:center;color:var(--sub);font-size:.75rem;margin-top:14px}
+
+  .thanks,.closed{text-align:center;padding:clamp(5rem,12vw,8rem) 0}
+  .thanks h1,.closed h2{font-weight:500;font-size:clamp(2rem,5vw,2.8rem);margin:1rem 0 1.2rem}
+  .thanks p,.closed p{color:#444;max-width:46ch;margin:0 auto 2rem}
+  .btn{display:inline-block;padding:14px 26px;background:var(--text);color:#fff;border-radius:6px;text-decoration:none;font-size:.85rem}
+
+  footer{padding:2.5rem 0;font-size:.75rem;color:var(--sub);text-align:center}
+
+  @media (max-width:640px){
+    .row.two,.row.three{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a href="./" class="logo">ITAN</a>
+    <a href="./" class="back">← Back to site</a>
+  </div>
+</nav>
+
+<main class="col">
+
+  <section class="thanks" id="thanks" hidden>
+    <p class="label">Submission received</p>
+    <h1>Thank you.</h1>
+    <p>We've received your entry. Our team reviews every submission, and we'll be in touch by email if your work is selected.</p>
+    <a href="./" class="btn">Back to ITAN</a>
+  </section>
+
+  <section class="closed" id="closed" hidden>
+    <p class="label">Submissions closed</p>
+    <h2>Thank you, artists.</h2>
+    <p>The open call closed on 10 December 2026. Follow ITAN for our next call for work.</p>
+    <a href="./" class="btn">Back to ITAN</a>
+  </section>
+
+  <div id="open-call">
+    <section class="intro">
+      <!-- Illustration goes here -->
+      <p class="label">ITAN · Open Call</p>
+      <h1>Your work.<br>Our walls.</h1>
+      <p>ITAN is an art centre for creative art in Ibadan. We're inviting artists to submit work for our exhibitions, pop ups and programme. Painting, photography, sculpture, textile, mixed media, digital and design are all welcome.</p>
+      <p class="deadline">Deadline: <b>10 December 2026</b>, 11:59pm WAT</p>
+    </section>
+
+      <form id="submission-form" action="https://formsubmit.co/abangwuchigorzirim@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+        <!-- Form service settings (FormSubmit.co) -->
+        <input type="hidden" name="_subject" value="New ITAN open call submission">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://judeleo.github.io/itan-website/open-call.html?sent=1">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="file" name="signature" id="sig-file" hidden>
+
+          <p class="notice" id="form-notice" role="alert" hidden></p>
+
+          <div class="q">
+            <span class="qlabel">Artist Full Name<span class="req">*</span></span>
+            <div class="row two">
+              <div><input type="text" id="first" name="First name" required autocomplete="given-name" aria-label="First name"><span class="sub">First Name</span></div>
+              <div><input type="text" id="last" name="Last name" required autocomplete="family-name" aria-label="Last name"><span class="sub">Last Name</span></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <label for="email">Email Address<span class="req">*</span></label>
+            <div><input type="email" id="email" name="email" required autocomplete="email"><span class="sub">example@example.com</span></div>
+          </div>
+
+          <div class="q">
+            <label for="phone">Phone Number<span class="req">*</span></label>
+            <div><input type="tel" id="phone" name="Phone" required autocomplete="tel" placeholder="+234 800 000 0000"><span class="sub">Please enter a valid phone number. WhatsApp preferred.</span></div>
+          </div>
+
+          <div class="q">
+            <span class="qlabel">Mailing Address</span>
+            <div class="stack">
+              <div><input type="text" name="Street address" autocomplete="address-line1" aria-label="Street address"><span class="sub">Street Address</span></div>
+              <div><input type="text" name="Street address line 2" autocomplete="address-line2" aria-label="Street address line 2"><span class="sub">Street Address Line 2</span></div>
+              <div class="row three">
+                <div><input type="text" name="City" autocomplete="address-level2" aria-label="City"><span class="sub">City</span></div>
+                <div><input type="text" name="State" autocomplete="address-level1" aria-label="State"><span class="sub">State / Province</span></div>
+                <div><input type="text" name="Country" autocomplete="country-name" aria-label="Country" value="Nigeria"><span class="sub">Country</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="q">
+            <label for="links">Website or Social Media Link (optional)</label>
+            <div><input type="text" id="links" name="Website / social" placeholder="@handle or https://"></div>
+          </div>
+
+          <div class="q">
+            <label for="title">Title of Artwork<span class="req">*</span></label>
+            <div><input type="text" id="title" name="Artwork title" required></div>
+          </div>
+
+          <div class="q">
+            <label for="medium">Medium (e.g., oil, watercolour, sculpture)<span class="req">*</span></label>
+            <div>
+              <select id="medium" name="Medium" required>
+                <option value="" disabled selected>Please Select</option>
+                <option>Oil</option><option>Acrylic</option><option>Watercolour</option>
+                <option>Mixed media</option><option>Photography</option><option>Sculpture</option>
+                <option>Textile / fibre</option><option>Drawing / print</option>
+                <option>Digital / new media</option><option>Installation</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="q">
+            <label for="size">Dimensions (in inches or cm)</label>
+            <div><input type="text" id="size" name="Dimensions" placeholder="e.g., 100cm x 100cm"></div>
+          </div>
+
+          <div class="q">
+            <label for="year">Year Created</label>
+            <div><input type="number" id="year" name="Year created" min="1950" max="2030" placeholder="e.g., 2026"></div>
+          </div>
+
+          <div class="q">
+            <label for="price">Price in ₦ (optional)</label>
+            <div><input type="text" id="price" name="Price (NGN)"><span class="sub">Leave blank if the work is not for sale.</span></div>
+          </div>
+
+          <div class="q">
+            <label for="description">Artwork Description<span class="req">*</span></label>
+            <textarea id="description" name="Artwork description" required maxlength="1500"></textarea>
+          </div>
+
+          <div class="q">
+            <label for="statement">Artist Statement or Biography<span class="req">*</span></label>
+            <textarea id="statement" name="Artist statement / bio" required maxlength="1500"></textarea>
+          </div>
+
+          <div class="q">
+            <span class="qlabel">Upload Image of Artwork<span class="req">*</span></span>
+            <div class="upload" id="drop">
+              <input type="file" id="images" name="attachment" accept="image/jpeg,image/png,image/webp" multiple required aria-label="Upload images of artwork">
+              <svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true"><path d="M28.6 10.3A10.5 10.5 0 0 0 8.3 8.4 8.6 8.6 0 0 0 9 25.5h19.1a7.6 7.6 0 0 0 .5-15.2Z" fill="#9a9a9a"/><path d="M18 20.5v-9m0 0-3.8 3.8M18 11.5l3.8 3.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <b>Upload a File</b>
+              <span>Drag and drop files here</span>
+            </div>
+            <span class="sub">Up to 3 images · JPG, PNG or WebP · under 5MB each</span>
+            <p class="file-error" id="file-error" role="alert"></p>
+            <ul class="file-list" id="file-list"></ul>
+          </div>
+
+          <div class="q">
+            <label for="exhibitions">List Previous Exhibitions (if any)</label>
+            <textarea id="exhibitions" name="Previous exhibitions" maxlength="1500"></textarea>
+          </div>
+
+          <div class="q">
+            <label class="check"><input type="checkbox" name="Confirmation" value="Confirmed: original work; permission granted for exhibition and promotion" required>
+              <span>I confirm that this artwork is my original creation and grant ITAN permission for it to be exhibited and used for promotional purposes related to the open call.<span class="req">*</span></span></label>
+          </div>
+
+          <div class="q">
+            <span class="qlabel">Signature (Please sign to confirm your entry and agreement to the terms)<span class="req">*</span></span>
+            <div>
+              <div class="sig" id="sig">
+                <div class="placeholder">
+                  <svg width="70" height="22" viewBox="0 0 70 22" aria-hidden="true"><path d="M2 17c6-1 9-12 13-12s-2 13 3 13 6-9 10-9-1 8 3 8 5-5 9-5 3 4 7 4 6-3 9-3 6 2 12 2" fill="none" stroke="#c4c4c4" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  Sign Here
+                </div>
+                <canvas id="sig-canvas" aria-label="Signature pad"></canvas>
+              </div>
+              <div class="sig-foot"><button type="button" class="sig-clear" id="sig-clear">Clear</button></div>
+            </div>
+          </div>
+        <button type="submit" class="submit" id="submit-btn">Submit Entry</button>
+        <p class="after">Fields marked <span class="req">*</span> are required.</p>
+      </form>
+  </div>
+</main>
+
+<footer>
+  <div class="col">
+    ITAN · 9 Adeniran Street, Orogun, Ibadan · © <span id="yr"></span>
+  </div>
+</footer>
+
+<script>
+  const MAX_FILES = 3, MAX_MB = 5;
+  const DEADLINE = new Date("2026-12-10T23:59:59+01:00"); // 10 Dec, 11:59pm WAT
+  const form = document.getElementById("submission-form");
+  const input = document.getElementById("images");
+  const drop = document.getElementById("drop");
+  const list = document.getElementById("file-list");
+  const fileError = document.getElementById("file-error");
+  const notice = document.getElementById("form-notice");
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // Page state: thank-you after redirect, closed after deadline
+  if (new URLSearchParams(location.search).has("sent")) {
+    document.getElementById("open-call").hidden = true;
+    document.getElementById("thanks").hidden = false;
+  } else if (Date.now() > DEADLINE) {
+    document.getElementById("open-call").hidden = true;
+    document.getElementById("closed").hidden = false;
+  }
+
+  // ——— Image upload checks ———
+  function checkFiles() {
+    const files = [...input.files];
+    let msg = "";
+    if (!files.length) msg = "Please upload at least one image of your work.";
+    else if (files.length > MAX_FILES) msg = `Please choose up to ${MAX_FILES} images.`;
+    else if (files.some(f => f.size > MAX_MB * 1024 * 1024)) msg = `Each image must be under ${MAX_MB}MB.`;
+    else if (files.some(f => !/^image\/(jpeg|png|webp)$/.test(f.type))) msg = "Images must be JPG, PNG or WebP.";
+    fileError.textContent = files.length ? msg : "";
+    input.setCustomValidity(msg);
+    list.innerHTML = "";
+    files.slice(0, MAX_FILES).forEach(f => {
+      const li = document.createElement("li");
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(f); img.alt = "";
+      const name = document.createElement("span"); name.textContent = f.name;
+      const size = document.createElement("small"); size.textContent = (f.size / 1048576).toFixed(1) + " MB";
+      li.append(img, name, size); list.append(li);
+    });
+    return !msg;
+  }
+  input.addEventListener("change", checkFiles);
+  ["dragenter", "dragover"].forEach(e => drop.addEventListener(e, () => drop.classList.add("over")));
+  ["dragleave", "drop"].forEach(e => drop.addEventListener(e, () => drop.classList.remove("over")));
+
+  // ——— Signature pad ———
+  const sig = document.getElementById("sig");
+  const canvas = document.getElementById("sig-canvas");
+  const ctx = canvas.getContext("2d");
+  let drawing = false, signed = false, last = null;
+  function sizeCanvas() {
+    const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const prev = signed ? canvas.toDataURL() : null;
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111";
+    if (prev) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = prev; }
+  }
+  const pos = e => { const r = canvas.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  canvas.addEventListener("pointerdown", e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p;
+    if (!signed) { signed = true; sig.classList.add("signed"); sig.classList.remove("error"); }
+  });
+  ["pointerup", "pointercancel"].forEach(t => canvas.addEventListener(t, () => drawing = false));
+  document.getElementById("sig-clear").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height); signed = false; sig.classList.remove("signed");
+  });
+  sizeCanvas(); addEventListener("resize", sizeCanvas);
+
+  // ——— Submit ———
+  function showNotice(msg) {
+    notice.textContent = msg; notice.hidden = false;
+    notice.scrollIntoView({behavior: "smooth", block: "center"});
+  }
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    notice.hidden = true;
+    if (Date.now() > DEADLINE) return showNotice("The open call closed on 10 December 2026.");
+    const filesOk = checkFiles();
+    if (!form.checkValidity() || !filesOk) {
+      if (!input.files.length) fileError.textContent = "Please upload at least one image of your work.";
+      form.reportValidity();
+      return;
+    }
+    if (!signed) { sig.classList.add("error"); return showNotice("Please sign the form before submitting."); }
+
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true; btn.textContent = "Sending…";
+    canvas.toBlob(blob => {
+      const dt = new DataTransfer();
+      dt.items.add(new File([blob], "signature.png", {type: "image/png"}));
+      document.getElementById("sig-file").files = dt.files;
+      HTMLFormElement.prototype.submit.call(form); // native submit, sends to the form service
+    }, "image/png");
+  });
+</script>
+</body>
+</html>

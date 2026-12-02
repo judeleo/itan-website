@@ -123,6 +123,19 @@
   .g8{grid-column:9/13;grid-row:span 2}
   .g8 .quote{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:var(--ochre);color:var(--ink);font-family:var(--serif);font-size:clamp(1.1rem,1.8vw,1.6rem);font-style:italic;text-align:center;line-height:1.2}
 
+  /* OPEN CALL */
+  .opencall{background:var(--ochre);color:var(--ink);padding:clamp(4.5rem,9vw,7rem) 0}
+  .opencall-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end}
+  .opencall .eyebrow{color:var(--oxblood)}
+  .opencall h2{font-size:clamp(3rem,7vw,6rem);margin-top:1rem}
+  .opencall h2 em{color:var(--oxblood)}
+  .opencall p{font-size:1.08rem;margin-bottom:2rem;max-width:44ch}
+  .opencall .oc-deadline{font-family:var(--serif);font-size:1.4rem;margin:-.8rem 0 2rem}
+  .opencall .oc-deadline span{font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--oxblood);margin-right:.6rem}
+  .opencall .btn.solid{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+  .opencall .btn.solid:hover{background:var(--oxblood);border-color:var(--oxblood)}
+  @media (max-width:900px){.opencall-grid{grid-template-columns:1fr}}
+
   /* RSVP */
   .rsvp{position:relative;overflow:hidden;text-align:center;padding:clamp(7rem,14vw,12rem) 0}
   .rsvp-bg{position:absolute;inset:0;opacity:.35}
@@ -178,6 +191,7 @@
       <a href="#about">About</a>
       <a href="#weekend">The Weekend</a>
       <a href="#gallery">Gallery</a>
+      <a href="open-call.html">Open Call</a>
     </div>
     <a href="#rsvp" class="btn">RSVP</a>
   </div>
@@ -284,6 +298,20 @@
       <figure class="g6"><img src="images/viewing.jpg" alt="A guest looking at a large photograph on a red wall"><figcaption>Look slowly</figcaption></figure>
       <figure class="g7"><img src="images/garden.jpg" alt="The ITAN garden and pool"><figcaption>The grounds</figcaption></figure>
       <figure class="g8"><div class="quote">“Every wall here has a story to tell.”</div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="opencall" id="open-call">
+  <div class="wrap opencall-grid reveal">
+    <div>
+      <p class="eyebrow">Open Call · Artists</p>
+      <h2>Your work.<br><em>Our walls.</em></h2>
+    </div>
+    <div>
+      <p>We're inviting artists to submit work for ITAN's exhibitions, pop ups and programme. Painting, photography, sculpture, textile, mixed media and digital work are all welcome.</p>
+      <p class="oc-deadline"><span>Deadline</span> 10 December 2026</p>
+      <a href="open-call.html" class="btn solid">Submit your work →</a>
     </div>
   </div>
 </section>
