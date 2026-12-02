@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Call for Artists — ITAN</title>
-<meta name="description" content="Submit your work to ITAN, an art centre for creative art in Ibadan. Deadline 10 December 2026.">
+<title>Open Call for Artists — Ǹkà Na Ndụ</title>
+<link rel="icon" type="image/svg+xml" href="images/nka-na-ndu-logo.svg">
+<meta name="description" content="Submit your work to Ǹkà Na Ndụ (Art Is Life), an art centre for creative art in Ibadan. Deadline 10 December 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -21,7 +22,8 @@
 
   nav{padding:28px 0}
   nav .bar{width:min(1100px,92vw);margin-inline:auto;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-weight:600;font-size:1.15rem;letter-spacing:.3em;text-decoration:none}
+  .logo{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;font-size:1rem;letter-spacing:.04em;text-decoration:none}
+  .logo img{height:72px;width:auto;border-radius:4px}
   .back{font-size:.8rem;text-decoration:none;color:var(--sub)}
   .back:hover{color:var(--text)}
 
@@ -109,7 +111,7 @@
 
 <nav>
   <div class="bar">
-    <a href="./" class="logo">ITAN</a>
+    <a href="./" class="logo" aria-label="Ǹkà Na Ndụ — home"><img src="images/nka-na-ndu-logo.svg" alt="Ǹkà Na Ndụ — Art Is Life" width="60" height="71"></a>
     <a href="./" class="back">← Back to site</a>
   </div>
 </nav>
@@ -120,28 +122,28 @@
     <p class="label">Submission received</p>
     <h1>Thank you.</h1>
     <p>We've received your entry. Our team reviews every submission, and we'll be in touch by email if your work is selected.</p>
-    <a href="./" class="btn">Back to ITAN</a>
+    <a href="./" class="btn">Back to the site</a>
   </section>
 
   <section class="closed" id="closed" hidden>
     <p class="label">Submissions closed</p>
     <h2>Thank you, artists.</h2>
-    <p>The open call closed on 10 December 2026. <a href="https://www.instagram.com/artislifehq/" target="_blank" rel="noopener">Follow ITAN on Instagram</a> for our next call for work.</p>
-    <a href="./" class="btn">Back to ITAN</a>
+    <p>The open call closed on 10 December 2026. <a href="https://www.instagram.com/artislifehq/" target="_blank" rel="noopener">Follow Ǹkà Na Ndụ on Instagram</a> for our next call for work.</p>
+    <a href="./" class="btn">Back to the site</a>
   </section>
 
   <div id="open-call">
     <section class="intro">
       <!-- Illustration goes here -->
-      <p class="label">ITAN · Open Call</p>
+      <p class="label">Ǹkà Na Ndụ · Art Is Life · Open Call</p>
       <h1>Your work.<br>Our walls.</h1>
-      <p>ITAN is an art centre for creative art in Ibadan. We're inviting artists to submit work for our exhibitions, pop ups and programme. Painting, photography, sculpture, textile, mixed media, digital and design are all welcome.</p>
+      <p>Ǹkà Na Ndụ — <em>Art Is Life</em> — is an art centre for creative art in Ibadan. We're inviting artists to submit work for our exhibitions, pop ups and programme. Painting, photography, sculpture, textile, mixed media, digital and design are all welcome.</p>
       <p class="deadline">Deadline: <b>10 December 2026</b>, 11:59pm WAT</p>
     </section>
 
       <form id="submission-form" action="https://formsubmit.co/abangwuchigorzirim@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
         <!-- Form service settings (FormSubmit.co) -->
-        <input type="hidden" name="_subject" value="New ITAN open call submission">
+        <input type="hidden" name="_subject" value="New Ǹkà Na Ndụ open call submission">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://judeleo.github.io/itan-website/open-call.html?sent=1">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -248,7 +250,7 @@
 
           <div class="q">
             <label class="check"><input type="checkbox" name="Confirmation" value="Confirmed: original work; permission granted for exhibition and promotion" required>
-              <span>I confirm that this artwork is my original creation and grant ITAN permission for it to be exhibited and used for promotional purposes related to the open call.<span class="req">*</span></span></label>
+              <span>I confirm that this artwork is my original creation and grant Ǹkà Na Ndụ permission for it to be exhibited and used for promotional purposes related to the open call.<span class="req">*</span></span></label>
           </div>
 
           <div class="q">
@@ -272,7 +274,7 @@
 
 <footer>
   <div class="col">
-    ITAN · 9 Adeniran Street, Orogun, Ibadan · <a href="https://www.instagram.com/artislifehq/" target="_blank" rel="noopener">Instagram</a> · © <span id="yr"></span>
+    Ǹkà Na Ndụ · Art Is Life · <a href="https://www.instagram.com/artislifehq/" target="_blank" rel="noopener">Instagram</a> · © <span id="yr"></span>
   </div>
 </footer>
 

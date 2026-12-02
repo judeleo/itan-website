@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ITAN — A Home for Creative Art</title>
-<meta name="description" content="ITAN is an art centre for creative art. Our first event: Art Exhibition, Pop Up and Art Party, 24–26 December.">
+<title>Ǹkà Na Ndụ — Art Is Life</title>
+<link rel="icon" type="image/svg+xml" href="images/nka-na-ndu-logo.svg">
+<meta name="description" content="Ǹkà Na Ndụ (Art Is Life) is an art centre for creative art in Ibadan. Our first event: Art Exhibition, Pop Up and Art Party, 24–26 December.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,800;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,7 +35,8 @@
   nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:1.2rem 0;transition:background .4s,padding .4s}
   nav.scrolled{background:rgba(18,13,11,.88);backdrop-filter:blur(10px);padding:.8rem 0}
   nav .wrap{display:flex;align-items:center;justify-content:space-between}
-  .logo{font-family:var(--serif);font-weight:800;font-size:1.6rem;letter-spacing:.12em}
+  .logo{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:500;font-size:1.25rem;letter-spacing:.01em}
+  .logo img{width:auto;height:64px;border-radius:4px;object-fit:contain}
   .links{display:flex;gap:2.2rem;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
   .links a{opacity:.8;transition:opacity .2s}
   .links a:hover{opacity:1}
@@ -47,7 +49,9 @@
   /* HERO */
   .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;background:var(--oxblood)}
   .hero-text{display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 4vw 4rem}
-  .hero h1{font-size:clamp(6rem,19vw,17rem);font-weight:800;letter-spacing:-.04em;line-height:.8}
+  .hero .eyebrow{margin-bottom:.8rem}
+  .hero h1{font-size:clamp(3.6rem,10vw,9rem);font-weight:800;letter-spacing:-.035em;line-height:.9}
+  .hero-logo{width:clamp(130px,14vw,190px);height:auto;border-radius:4px;margin-bottom:1.8rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
   .hero .def{margin-top:1.8rem;font-family:var(--serif);font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight:300;max-width:30ch}
   .hero .def b{font-weight:500}
   .hero .def span{color:var(--muted);font-style:italic}
@@ -144,15 +148,12 @@
   .rsvp .wrap{position:relative;z-index:2}
   .rsvp h2{font-size:clamp(3rem,8vw,7.5rem);margin:1.4rem 0}
   .rsvp p{max-width:50ch;margin:0 auto 2.6rem;color:#d9cfc2;font-size:1.08rem}
-  .address{display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;margin:0 auto 2.6rem;padding:1.4rem 2.2rem;border:1px solid rgba(243,235,224,.25);transition:border-color .25s,background .25s}
-  .address:hover{border-color:var(--ochre);background:rgba(217,162,58,.08)}
-  .address b{font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,2.6vw,2rem)}
-  .address .map-link{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .rsvp .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 
   footer{border-top:1px solid rgba(243,235,224,.15);padding:2.4rem 0;font-size:.82rem;color:var(--muted)}
   footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-  footer .logo{color:var(--bone);font-size:1.3rem}
+  footer .logo{color:var(--bone);font-size:1.1rem}
+  footer .logo img{height:90px}
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
@@ -186,7 +187,7 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#top" class="logo">ITAN</a>
+    <a href="#top" class="logo" aria-label="Ǹkà Na Ndụ — home"><img src="images/nka-na-ndu-logo.svg" alt="Ǹkà Na Ndụ — Art Is Life" width="54" height="64"></a>
     <div class="links">
       <a href="#about">About</a>
       <a href="#weekend">The Weekend</a>
@@ -199,9 +200,10 @@
 
 <header class="hero" id="top">
   <div class="hero-text">
+    <img class="hero-logo" src="images/nka-na-ndu-logo.svg" alt="Ǹkà Na Ndụ — Art Is Life logo" width="110" height="131">
     <p class="eyebrow">An Art Centre for Creative Art</p>
-    <h1>ITAN</h1>
-    <p class="def"><b>Ìtàn</b> <span>(n.)</span> — Yoruba for <em>story</em>. A home where art, people and culture write the next chapter together.</p>
+    <h1>Ǹkà Na Ndụ</h1>
+    <p class="def"><b>Ǹkà Na Ndụ</b> — Igbo for <em>Art Is Life</em>. A home where art, people and culture come alive together.</p>
     <div class="hero-meta">
       <span class="date-chip">24 — 26 December · Ibadan</span>
       <a href="#weekend" class="btn solid">The First Edition →</a>
@@ -220,9 +222,9 @@
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="reveal">
-      <p class="eyebrow">About ITAN</p>
+      <p class="eyebrow">About Ǹkà Na Ndụ</p>
       <h2>Every work holds a <em>story.</em> We give it a room.</h2>
-      <p>ITAN is an art centre built for creative art in all its forms — painting, photography, design, fashion and the gatherings that bring them to life.</p>
+      <p>Ǹkà Na Ndụ — <em>Art Is Life</em> — is an art centre built for creative art in all its forms — painting, photography, design, fashion and the gatherings that bring them to life.</p>
       <p>We're opening our doors with a three-day celebration: a place to look slowly, shop the work of makers you love, and stay late with the people who make the culture.</p>
       <div class="pillars">
         <div><h4>See</h4><p>Exhibitions that give artists the walls they deserve.</p></div>
@@ -231,7 +233,7 @@
       </div>
     </div>
     <div class="about-imgs reveal">
-      <div class="a"><img src="images/garden.jpg" alt="The ITAN grounds: a garden with palms and a terracotta-edged pool at golden hour"></div>
+      <div class="a"><img src="images/garden.jpg" alt="The grounds: a garden with palms and a terracotta-edged pool at golden hour"></div>
       <div class="b"><img src="images/salon.jpg" alt="A guest photographing a framed portrait on a deep red wall"></div>
     </div>
   </div>
@@ -257,7 +259,7 @@
         <div class="day-body">
           <div class="day-date"><b>24</b><span>Dec · Day One</span></div>
           <h3>Art Exhibition</h3>
-          <p>The opening. Walk the rooms, meet the work, and see ITAN's walls come alive for the first time.</p>
+          <p>The opening. Walk the rooms, meet the work, and see our walls come alive for the first time.</p>
         </div>
       </article>
       <article class="day reveal">
@@ -285,7 +287,7 @@
     <div class="gallery-head reveal">
       <div>
         <p class="eyebrow">Gallery</p>
-        <h2>The <em>mood</em> of ITAN</h2>
+        <h2>Art <em>is</em> life</h2>
       </div>
       <p>Colour, culture and conversation — a glimpse of the work and the world we're building.</p>
     </div>
@@ -296,7 +298,7 @@
       <figure class="g4"><img src="images/hankson-crowd.jpg" alt="Detail of a crowded figurative painting by Hako Hankson"><figcaption>Hako Hankson — detail</figcaption></figure>
       <figure class="g5"><img src="images/city.jpg" alt="A woman in a white top and red skirt crossing a city street"><figcaption>Style as a way of seeing</figcaption></figure>
       <figure class="g6"><img src="images/viewing.jpg" alt="A guest looking at a large photograph on a red wall"><figcaption>Look slowly</figcaption></figure>
-      <figure class="g7"><img src="images/garden.jpg" alt="The ITAN garden and pool"><figcaption>The grounds</figcaption></figure>
+      <figure class="g7"><img src="images/garden.jpg" alt="The garden and pool"><figcaption>The grounds</figcaption></figure>
       <figure class="g8"><div class="quote">“Every wall here has a story to tell.”</div></figure>
     </div>
   </div>
@@ -309,7 +311,7 @@
       <h2>Your work.<br><em>Our walls.</em></h2>
     </div>
     <div>
-      <p>We're inviting artists to submit work for ITAN's exhibitions, pop ups and programme. Painting, photography, sculpture, textile, mixed media and digital work are all welcome.</p>
+      <p>We're inviting artists to submit work for Ǹkà Na Ndụ's exhibitions, pop ups and programme. Painting, photography, sculpture, textile, mixed media and digital work are all welcome.</p>
       <p class="oc-deadline"><span>Deadline</span> 10 December 2026</p>
       <a href="open-call.html" class="btn solid">Submit your work →</a>
     </div>
@@ -321,12 +323,7 @@
   <div class="wrap reveal">
     <p class="eyebrow">24 · 25 · 26 December</p>
     <h2>Be part of the <em>first chapter.</em></h2>
-    <p>Space is limited for our opening weekend. Request your invite and we'll send timings and everything you need to know.</p>
-    <a class="address" href="https://www.google.com/maps/search/?api=1&query=9+Adeniran+Street%2C+Orogun%2C+Ibadan" target="_blank" rel="noopener">
-      <span class="eyebrow">Find us</span>
-      <b>9 Adeniran Street, Orogun, Ibadan</b>
-      <span class="map-link">Open in Maps ↗</span>
-    </a>
+    <p>Space is limited for our opening weekend. Request your invite and we'll send venue details, timings and everything you need to know.</p>
     <div class="actions">
       <a href="#" class="btn solid" data-rsvp>Request an Invite</a>
       <a href="https://www.instagram.com/artislifehq/" class="btn" data-instagram target="_blank" rel="noopener">Follow on Instagram</a>
@@ -336,10 +333,10 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo">ITAN</span>
-    <span>9 Adeniran Street, Orogun, Ibadan</span>
+    <span class="logo"><img src="images/nka-na-ndu-logo.svg" alt="Ǹkà Na Ndụ — Art Is Life" width="76" height="90"></span>
+    <span>Art Is Life</span>
     <a href="https://www.instagram.com/artislifehq/" target="_blank" rel="noopener">Instagram ↗</a>
-    <span>© <span id="yr"></span> ITAN. All rights reserved.</span>
+    <span>© <span id="yr"></span> Ǹkà Na Ndụ. All rights reserved.</span>
   </div>
 </footer>
 
